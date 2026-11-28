@@ -7,6 +7,7 @@ import SongBox from "./SongBox.jsx";
 import SongGuesser from "./SongGuesser.jsx";
 import WinScreen from "./WinScreen.jsx";
 import TitleBar from "./TitleBar.jsx";
+import Instructions from "./Instructions.jsx";
 
 function DailyGame() {
   const [startSong, setStartSong] = useState("");
@@ -125,18 +126,7 @@ function DailyGame() {
       <TitleBar onPhone={onPhone} />
       <div className="page-container">
         <SongManager ref={SongManagerRef} />
-        <div>
-          <div className="instruction">
-            <div>
-              Connect the 2 Undertale/Deltarune songs using their shared motifs!
-              This can take multiple songs
-            </div>
-            <div className="further-instruction">
-              You may have to chain more than one song to connect the 2.
-            </div>
-          </div>
-        </div>
-
+        <Instructions />
         <div className="instruction-header">Songs to Connect:</div>
 
         <hr />

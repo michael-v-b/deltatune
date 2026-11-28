@@ -24,6 +24,19 @@
     font-size:5vh;
     margin-bottom:3vh;
 }
+.example-container{
+    display:flex;
+    flex-direction:row;
+    height:10vh;
+    align-items:center;
+    justify-content:center;
+}
+.example-song{
+    display:flex;
+    height:100%;
+    align-items:flex-end;
+    margin-right:1vh;
+}
 .show-solution-container{
     display:flex;
     flex-direction:row;
