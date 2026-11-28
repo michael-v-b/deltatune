@@ -138,7 +138,7 @@ const Librarby = () => {
     ],
     [
       "Heartache",
-      "This is Toriel's battle theme. It only ever gets played twice in both games.",
+      "This is Toriel's battle theme. It only ever gets played twice, both times in Undertale.",
       'Clip used from "Heartache".',
       [heartacheA, heartacheB],
     ],
@@ -192,7 +192,7 @@ const Librarby = () => {
     ],
     [
       "Jingle Bells",
-      "This song is used occasionally mostly as a joke, but it is used twice in the Deltarune and Undertale OST.",
+      "This song is mostly used as a joke, but it does appear twice in the Deltarune and Undertale OST and is in some songs that feature other themes.",
       'Clip used from "Holiday Studio".',
       [jingleBells],
     ],
