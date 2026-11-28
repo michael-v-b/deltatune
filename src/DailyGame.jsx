@@ -126,7 +126,7 @@ function DailyGame() {
       <TitleBar onPhone={onPhone} />
       <div className="page-container">
         <SongManager ref={SongManagerRef} />
-        <Instructions />
+        <Instructions onPhone={onPhone} />
         <div className="instruction-header">Songs to Connect:</div>
 
         <hr />

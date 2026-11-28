@@ -1,5 +1,5 @@
 import ExampleArrow from "./ExampleArrow";
-const Instructions = () => {
+const Instructions = ({ onPhone }) => {
   return (
     <>
       {" "}
@@ -12,15 +12,32 @@ const Instructions = () => {
           You may have to chain more than one song to connect the 2.
         </div>
         <div className="further-instruction">Example:</div>
-        <div className="example-container">
-          <div className="example-song">ASGORE</div>
-          <ExampleArrow songName="Asgore's theme" />
-          <div className="example-song">Bring It In, Guys!</div>
-          <ExampleArrow songName="Once Upon A Time" />
-          <div className="example-song">Beginning</div>
-          <ExampleArrow songName="Don't Forget" />
-          <div className="example-song">THE WORLD REVOLVING</div>
-        </div>
+        {!onPhone && (
+          <div className="example-container">
+            <div className="example-song">Ghost Fight</div>
+            <ExampleArrow songName="Ghost Fight" />
+            <div className="example-song">Dummy!</div>
+            <ExampleArrow songName="Dummy!" />
+            <div className="example-song">BIG SHOT</div>
+            <ExampleArrow songName="Freedom Motif" />
+            <div className="example-song">THE WORLD REVOLVING</div>
+          </div>
+        )}
+        {onPhone && (
+          <>
+            <div className="example-container">
+              <div className="example-song">Ghost Fight</div>
+              <ExampleArrow songName="Ghost Fight" />
+              <div className="example-song">Dummy!</div>
+            </div>
+            <div className="example-container">
+              <ExampleArrow songName="Dummy!" />
+              <div className="example-song">BIG SHOT</div>
+              <ExampleArrow songName="Freedom Motif" />
+              <div className="example-song">THE WORLD REVOLVING</div>
+            </div>
+          </>
+        )}
       </div>
     </>
   );

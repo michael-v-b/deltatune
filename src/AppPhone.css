@@ -5,6 +5,15 @@
     .page-container{
         margin-top:25vh;
     }
+    .instruction {
+        width:80vw;
+    }
+    .example-container{
+        margin-top:5vh;
+        width:80vw;
+        overflow:wrap;
+        font-size:2.5vh;
+    }
     .song-container{
         flex-direction:column;
         justify-content:center;
