@@ -10,6 +10,7 @@ const SongGuesser = ({
   setNotNeighbor,
   setNotSong,
   currentSong,
+  songList,
 }) => {
   useEffect(() => {
     const handler = (e) => {
@@ -26,6 +27,7 @@ const SongGuesser = ({
       {" "}
       <div className="song-guess-container">
         <input
+          list="song-suggestions"
           className="song-input"
           placeholder="Enter a song"
           value={songGuess}
@@ -34,7 +36,14 @@ const SongGuesser = ({
             setNotNeighbor(false);
             setNotSong(false);
           }}
-        ></input>
+        />{" "}
+        <datalist id="song-suggestions" className="suggestion-list">
+          {Array.from(songList.keys()).map((name) => {
+            return (
+              <option className="song-suggestion" key={name} value={name} />
+            );
+          })}
+        </datalist>
         <motion.div
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9, backgroundColor: "#6b6b6b" }}

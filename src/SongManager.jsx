@@ -48,7 +48,7 @@ const SongManager = forwardRef(({}, ref) => {
         }
       }
     }
-    console.log(motifsLibrarby);
+    return songLibrarby;
   }
 
   //returns a random song that is that distance away

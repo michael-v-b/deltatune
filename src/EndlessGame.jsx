@@ -26,12 +26,13 @@ function EndlessGame() {
   const [wonDaily, setWonDaily] = useState(false);
   const [onRandom, setRandom] = useState(false);
   const [hideWin, setHideWin] = useState(false);
+  const [songList, setSongList] = useState([]);
 
   const SongManagerRef = useRef(null);
 
   // build graph
   useEffect(() => {
-    SongManagerRef.current.initializeSongs();
+    setSongList(SongManagerRef.current.initializeSongs());
     setBuilt(true);
   }, []);
   //update songs when difficulty is changed
@@ -111,13 +112,13 @@ function EndlessGame() {
       <div className="page-container">
         <SongManager ref={SongManagerRef} />
         <div>
-          <p className="instruction">
+          <div className="instruction">
             <div>
               Connect the 2 Undertale/Deltarune songs using their shared motifs!
               This can take multiple songs
             </div>
             <div>It may take multiple songs to connect the 2</div>
-          </p>
+          </div>
         </div>
 
         <div className="instruction-header">Songs to Connect:</div>
@@ -184,6 +185,7 @@ function EndlessGame() {
           setNotNeighbor={setNotNeighbor}
           setNotSong={setNotSong}
           currentSong={currentSong}
+          songList={songList}
         />
       </div>
     </>
