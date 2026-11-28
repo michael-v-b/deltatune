@@ -127,7 +127,7 @@ const DeltaList1 = [
   },
   {
     id: 21,
-    name: "VS. Lancer",
+    name: "Vs. Lancer",
     motifs: ["Lancer"],
     url: "https://www.youtube.com/watch?v=i3iYf0qwE9M&list=PLKXdyINOQYsbroHtsNBW6OJaNZKLh8lf6&index=21",
     game: "D1",
@@ -148,7 +148,7 @@ const DeltaList1 = [
   },
   {
     id: 24,
-    name: "VS Susie",
+    name: "Vs. Susie",
     motifs: ["Susie", "Your Best Nightmare"],
     url: "https://www.youtube.com/watch?v=uWJJ8nywk-M&list=PLKXdyINOQYsbroHtsNBW6OJaNZKLh8lf6&index=24",
     game: "D1",
