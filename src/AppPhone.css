@@ -1,0 +1,24 @@
+@media (max-width: 480px) {
+:root {
+    --game-size:100vw;
+}
+    .song-container{
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+    }
+    .game-options-container{
+        width:100vw;
+        flex-direction:column;
+        align-items:center;
+    }
+    .guess-box {
+        height:35vh;
+    }
+    .song-guess-container{
+        width:80vw;
+    }
+    .title-bar{
+        background-color:blue;
+    }
+}

@@ -1,7 +1,7 @@
 const GuessBox = () => {
   return (
     <>
-      <div className="guess-box">?</div>
+      <div className="guess-box">...</div>
     </>
   );
 };

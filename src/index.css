@@ -75,6 +75,7 @@ h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+  
 }
 
 h1 {
@@ -101,6 +102,7 @@ p {
 hr {
   width: var(--game-size);
   margin-bottom:2vh;
+  
 }
 
 code,

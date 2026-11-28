@@ -117,7 +117,10 @@ function EndlessGame() {
               Connect the 2 Undertale/Deltarune songs using their shared motifs!
               This can take multiple songs
             </div>
-            <div>It may take multiple songs to connect the 2</div>
+            <div>
+              {" "}
+              You may have to chain more than one song to connect the 2.
+            </div>
           </div>
         </div>
 

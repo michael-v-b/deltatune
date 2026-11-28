@@ -27,9 +27,23 @@ function DailyGame() {
   const [onRandom, setRandom] = useState(false);
   const [hideWin, setHideWin] = useState(false);
   const [songList, setSongList] = useState([]);
+  const [onPhone, setPhone] = useState(window.innerWidth <= 480);
 
   const SongManagerRef = useRef(null);
 
+  useEffect(() => {
+    const handleResize = () => {
+      console.log("screen width: " + screen.width);
+      if (screen.width <= 480) {
+        setPhone(true);
+      } else {
+        setPhone(false);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.addEventListener("resize", handleResize);
+  }, []);
   // build graph
   useEffect(() => {
     setSongList(SongManagerRef.current.initializeSongs());
@@ -117,7 +131,9 @@ function DailyGame() {
               Connect the 2 Undertale/Deltarune songs using their shared motifs!
               This can take multiple songs
             </div>
-            <div>It may take multiple songs to connect the 2</div>
+            <div>
+              You may have to chain more than one song to connect the 2.
+            </div>
           </div>
         </div>
 

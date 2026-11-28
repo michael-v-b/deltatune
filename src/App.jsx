@@ -4,6 +4,7 @@ import EndlessGame from "./EndlessGame.jsx";
 import Librarby from "./Librarby.jsx";
 import Thanks from "./Thanks";
 import "./App.css";
+import "./AppPhone.css";
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
         <Route path="endless" element={<EndlessGame />} />
         <Route path="librarby" element={<Librarby />} />
         <Route path="thanks" element={<Thanks />} />
-        <Route path="*" element={<Navigate to="daily" replace />} />
+        <Route path="*" element={<Navigate to="/daily" replace />} />
       </Routes>
     </BrowserRouter>
   );
