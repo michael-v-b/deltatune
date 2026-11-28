@@ -259,13 +259,13 @@ const Librarby = () => {
     [
       "Hometown",
       "This is the theme for the light world area, Hometown in Deltarune.",
-      'Clip used from "School".',
+      'Clip used from "A Town Called Hometown".',
       [hometown],
     ],
     [
       "Susie",
       "This is Susie's theme. It is often used in scenes that relate to her",
-      'Clip used from "VS. Susie".',
+      'Clip used from "Vs. Susie".',
       [susie],
     ],
     [
