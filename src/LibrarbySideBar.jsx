@@ -34,8 +34,9 @@ const LibrarbySideBar = ({ profileRefs, motifEntries }) => {
                 whileHover={{ scale: 1.1, color: "yellow" }}
                 whileTap={{ scale: 0.9 }}
                 onMouseUp={() => {
+                  setOpen(false);
                   profileRefs.current[index].scrollIntoView({
-                    block: "center",
+                    block: "end",
                     behavior: "smooth",
                   });
                 }}
