@@ -51,6 +51,17 @@ const SongManager = forwardRef(({}, ref) => {
     return songLibrarby;
   }
 
+  function getSharedMotif(songA, songB) {
+    for (var motif1 of songLibrarbyRef.current.get(songA).motifs) {
+      for (var motif2 of songLibrarbyRef.current.get(songB).motifs) {
+        if (motif1 == motif2) {
+          return motif1;
+        }
+      }
+    }
+    return "none";
+  }
+
   //returns a random song that is that distance away
   function findSongWithDistance(endlessMode, startSong, distance) {
     const songLibrarby = songLibrarbyRef.current;
@@ -186,6 +197,7 @@ const SongManager = forwardRef(({}, ref) => {
     getSongs,
     getSong,
     checkNeighbor,
+    getSharedMotif,
   }));
 });
 

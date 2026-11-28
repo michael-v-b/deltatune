@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Confetti from "react-confetti";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import SolutionSong from "./SolutionSong";
 
 const WinScreen = ({
   newGame,
@@ -13,6 +14,7 @@ const WinScreen = ({
   mode,
   hideWin,
   setHideWin,
+  songManager,
 }) => {
   const [showSolution, setShowSolution] = useState(false);
   const navigate = useNavigate();
@@ -54,8 +56,35 @@ const WinScreen = ({
           </div>
           {showSolution && (
             <div className="solution-container">
-              {solution.map((songName) => {
-                return <div className="solution-song">{songName}</div>;
+              {solution.map((songName, index) => {
+                if (index == 0) {
+                  return (
+                    <SolutionSong
+                      songManager={songManager}
+                      songName={songName}
+                    />
+                  );
+                } else {
+                  const neighbor = songManager.getSharedMotif(
+                    solution[index - 1],
+                    songName,
+                  );
+                  return (
+                    <>
+                      <div className="solution-motif">
+                        <div>{"-- through "}</div>
+                        <div style={{ color: "yellow" }}>
+                          {" " + neighbor + " "}{" "}
+                        </div>
+                        <div> {"--"}</div>
+                      </div>
+                      <SolutionSong
+                        songManager={songManager}
+                        songName={songName}
+                      />
+                    </>
+                  );
+                }
               })}
             </div>
           )}

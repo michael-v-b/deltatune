@@ -51,6 +51,11 @@
     margin-right:3vh;
     
 }
+.solution-motif{
+    display:flex;
+    flex-direction:row;
+    gap: 1vh;
+}
 .win-text-container{
     display:flex;
     flex-direction:column;
@@ -65,6 +70,7 @@
     border-width:4px;
     font-size:3vh;
     z-index: 1;
+    overflow-y:scroll;
 }
 .win-top {
     height:10vh;
@@ -250,7 +256,10 @@
     margin-bottom:3vh;
 }
 .solution-song{
+    font-size:4vh;
     text-decoration:underline;
+    margin-bottom:1vh;
+    margin-top:1vh;
 }
 .title-bar{
     height:8vh;

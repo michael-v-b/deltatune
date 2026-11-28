@@ -155,6 +155,7 @@ function DailyGame() {
             setDifficulty={setDifficulty}
             hideWin={hideWin}
             setHideWin={setHideWin}
+            songManager={SongManagerRef.current}
           />
         )}
 
