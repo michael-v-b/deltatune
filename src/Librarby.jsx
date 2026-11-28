@@ -486,7 +486,7 @@ const Librarby = () => {
             profileRefs={profileRefs}
             motifEntries={motifEntries}
           />
-          <div className="motif-list">
+          <div className="librarby-motif-list">
             {motifEntries.map(([name, desc, first, clips], index) => {
               return (
                 <MotifProf

@@ -27,9 +27,22 @@ function EndlessGame() {
   const [onRandom, setRandom] = useState(false);
   const [hideWin, setHideWin] = useState(false);
   const [songList, setSongList] = useState([]);
+  const [onPhone, setPhone] = useState(window.innerWidth <= 480);
 
   const SongManagerRef = useRef(null);
-
+  useEffect(() => {
+    const handleResize = () => {
+      console.log("screen width: " + screen.width);
+      if (screen.width <= 480) {
+        setPhone(true);
+      } else {
+        setPhone(false);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.addEventListener("resize", handleResize);
+  }, []);
   // build graph
   useEffect(() => {
     setSongList(SongManagerRef.current.initializeSongs());
@@ -108,7 +121,7 @@ function EndlessGame() {
   }
   return (
     <>
-      <TitleBar />
+      <TitleBar onPhone={onPhone} />
       <div className="page-container">
         <SongManager ref={SongManagerRef} />
         <div>
@@ -117,7 +130,7 @@ function EndlessGame() {
               Connect the 2 Undertale/Deltarune songs using their shared motifs!
               This can take multiple songs
             </div>
-            <div>
+            <div className="further-instruction">
               {" "}
               You may have to chain more than one song to connect the 2.
             </div>
@@ -158,21 +171,24 @@ function EndlessGame() {
           <div className="motif-container">
             <SongBox song={startSong} showMotifs={showMotifs} />
           </div>
-          <div className="arrow">{"->"}</div>
+          {!onPhone && <div className="arrow">{"->"}</div>}
+          {onPhone && <div className="arrow">{"\\/"}</div>}
           {guessedSongs.map((song, index) => {
             return (
               <Fragment key={index}>
                 <div className="motif-container">
                   <SongBox song={song} showMotifs={showMotifs} />
                 </div>
-                <div className="arrow">{"->"}</div>
+                {!onPhone && <div className="arrow">{"->"}</div>}
+                {onPhone && <div className="arrow">{"\\/"}</div>}
               </Fragment>
             );
           })}
           {!wonGame && (
             <>
               <GuessBox />
-              <div className="arrow">{"->"}</div>
+              {!onPhone && <div className="arrow">{"->"}</div>}
+              {onPhone && <div className="arrow">{"\\/"}</div>}
             </>
           )}
           <div className="motif-container">

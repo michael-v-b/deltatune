@@ -6,11 +6,21 @@
         flex-direction:column;
         justify-content:center;
         align-items:center;
+        width:100vw;
     }
     .game-options-container{
         width:100vw;
         flex-direction:column;
         align-items:center;
+    }
+    .difficulty-container{
+        width:100vw;
+        flex-direction:column;
+        align-items:center;
+    }
+    .game-options{
+        margin-top:1vh;
+        margin-bottom:1vh;
     }
     .guess-box {
         height:35vh;
@@ -18,7 +28,68 @@
     .song-guess-container{
         width:80vw;
     }
-    .title-bar{
-        background-color:blue;
+    .title{
+        text-decoration: underline;
     }
+    .title-bar {
+        display:flex;
+        flex-direction:column;
+        height:20vh;
+    }
+    .arrow {
+        margin-top:2vh;
+        margin-bottom:4vh;
+    }
+    .song-input {
+        width:80vw;
+        margin-bottom:5vh;
+    }
+    .submit-button{
+        font-size:3vh;
+    }
+    .song-guess-container{
+        margin-bottom:10vh;
+        flex-direction:column;
+    }
+    .librarby-page-container{
+        width:100vw;
+        overflow-x:wrap;
+    }
+    .librarby-side-bar{
+        border-style:hidden;
+    }
+    .librarby-open-button {
+        height:100vh;
+        font-size:10vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        border-style:solid;
+        border-width:0px 4px 0px 4px;
+    }
+    .motif-prof-container{
+        width:80vw;
+        overflow-x:wrap;
+    }
+    .thanks-container{
+        width:100vw;
+    }
+    .thanks-paragraph{
+        margin-top:15vh;
+        width:90vw;
+    }
+    .thanks-to {
+        width:90vw;
+    }
+    .thanks-item {
+        width:90vw;
+        font-size:3vh;
+        margin-bottom:2vh;
+    }
+    .thanks-attribution {
+        width:85vw;
+        overflow-wrap:anywhere;
+    }
+
+
 }

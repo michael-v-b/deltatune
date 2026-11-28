@@ -122,7 +122,7 @@ function DailyGame() {
   }
   return (
     <>
-      <TitleBar />
+      <TitleBar onPhone={onPhone} />
       <div className="page-container">
         <SongManager ref={SongManagerRef} />
         <div>
@@ -131,7 +131,7 @@ function DailyGame() {
               Connect the 2 Undertale/Deltarune songs using their shared motifs!
               This can take multiple songs
             </div>
-            <div>
+            <div className="further-instruction">
               You may have to chain more than one song to connect the 2.
             </div>
           </div>
@@ -172,21 +172,24 @@ function DailyGame() {
           <div className="motif-container">
             <SongBox song={startSong} showMotifs={showMotifs} />
           </div>
-          <div className="arrow">{"->"}</div>
+          {!onPhone && <div className="arrow">{"->"}</div>}
+          {onPhone && <div className="arrow">{"\\/"}</div>}
           {guessedSongs.map((song, index) => {
             return (
               <Fragment key={index}>
                 <div className="motif-container">
                   <SongBox song={song} showMotifs={showMotifs} />
                 </div>
-                <div className="arrow">{"->"}</div>
+                {!onPhone && <div className="arrow">{"->"}</div>}
+                {onPhone && <div className="arrow">{"\\/"}</div>}
               </Fragment>
             );
           })}
           {!wonGame && (
             <>
               <GuessBox />
-              <div className="arrow">{"->"}</div>
+              {!onPhone && <div className="arrow">{"->"}</div>}
+              {onPhone && <div className="arrow">{"\\/"}</div>}
             </>
           )}
           <div className="motif-container">

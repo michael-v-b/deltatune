@@ -28,42 +28,44 @@ const GameOptions = ({
           {endlessMode && (
             <>
               <div className="game-option">Songs To Guess:</div>
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className={`button-border game-options ${difficulty == 2 && !onRandom ? "selected" : ""}`}
-                onMouseUp={() => {
-                  setDifficulty(2);
-                  setRandom(false);
-                }}
-              >
-                {" "}
-                1{" "}
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className={`button-border game-options ${difficulty == 3 && !onRandom ? "selected" : ""}`}
-                onMouseUp={() => {
-                  setDifficulty(3);
-                  setRandom(false);
-                }}
-              >
-                {" "}
-                2{" "}
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className={`button-border game-options ${difficulty == 4 && !onRandom ? "selected" : ""}`}
-                onMouseUp={() => {
-                  setDifficulty(4);
-                  setRandom(false);
-                }}
-              >
-                {" "}
-                3{" "}
-              </motion.div>
+              <div className="difficulty-list">
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  className={`button-border game-options ${difficulty == 2 && !onRandom ? "selected" : ""}`}
+                  onMouseUp={() => {
+                    setDifficulty(2);
+                    setRandom(false);
+                  }}
+                >
+                  {" "}
+                  1{" "}
+                </motion.div>
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  className={`button-border game-options ${difficulty == 3 && !onRandom ? "selected" : ""}`}
+                  onMouseUp={() => {
+                    setDifficulty(3);
+                    setRandom(false);
+                  }}
+                >
+                  {" "}
+                  2{" "}
+                </motion.div>
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  className={`button-border game-options ${difficulty == 4 && !onRandom ? "selected" : ""}`}
+                  onMouseUp={() => {
+                    setDifficulty(4);
+                    setRandom(false);
+                  }}
+                >
+                  {" "}
+                  3{" "}
+                </motion.div>
+              </div>
 
               <motion.div
                 whileHover={{ scale: 1.1 }}
