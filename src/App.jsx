@@ -7,7 +7,7 @@ import "./App.css";
 
 function App() {
   return (
-    <BrowserRouter basename="/deltatune">
+    <BrowserRouter basename="/">
       <Routes>
         <Route path="daily" element={<DailyGame />} />
         <Route path="endless" element={<EndlessGame />} />
