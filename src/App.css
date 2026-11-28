@@ -150,6 +150,8 @@
 .button-border {
     border-style:solid;
     border-width:4px;
+    user-select:none;
+    cursor:pointer;
 }
 .arrow {
     display:flex;
