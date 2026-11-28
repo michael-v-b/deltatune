@@ -11,10 +11,27 @@ const Thanks = () => {
         </div>
         <div className="thanks-to"> Thank you to:</div>
 
-        <div className="thanks-item">-Music Map</div>
-        <div className="thanks-item">-Motif Library</div>
-        <div className="thanks-item">-Undertale Wiki</div>
-        <div className="thanks-item">-Deltarune Wiki</div>
+        <a href="https://moxisweb.github.io/drmv/" className="thanks-item">
+          -Moxis's Deltarune Music Visualizer
+        </a>
+        <a
+          href="https://jcoxeye.github.io/leitmotif-index/main.html"
+          className="thanks-item"
+        >
+          -JCoxeye's Leitmotif Index
+        </a>
+        <a
+          href="https://undertale.wiki/w/UNDERTALE_Soundtrack"
+          className="thanks-item"
+        >
+          -The Undertale Soundtrack Wiki
+        </a>
+        <a
+          href="https://deltarune.fandom.com/wiki/Leitmotifs"
+          className="thanks-item"
+        >
+          -The Deltarune Leitmotifs Wiki
+        </a>
 
         <div className="thanks-to thanks-attribute-to">Attributions:</div>
         <div className="thanks-attribution">
