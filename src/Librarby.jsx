@@ -81,6 +81,7 @@ import catswing from "./assets/clips/catswing.mp3";
 import flowery from "./assets/clips/flowery.mp3";
 import sixFlowersA from "./assets/clips/six-flowers/six-flowers-a.mp3";
 import sixFlowersB from "./assets/clips/six-flowers/six-flowers-b.mp3";
+import sunsetOfSevenSuns from "./assets/clips/sunset-of-seven-suns.mp3";
 import violetTactics from "./assets/clips/violet-tactics.mp3";
 import pink from "./assets/clips/pink.mp3";
 import LibrarbySideBar from "./LibrarbySideBar.jsx";
@@ -459,6 +460,12 @@ const Librarby = () => {
       "This is the theme for the six flowers, other than Flowery. It plays in their location and for each of their individual themes.",
       'Clip used from "Who might you be?".',
       [sixFlowersA, sixFlowersB],
+    ],
+    [
+      "Sunset of Seven Suns",
+      "This is the theme for the chapter 5 dark world as a whole. It plays during some of the later platforming sections.",
+      'Clip used from "Who might you be?".',
+      [sunsetOfSevenSuns],
     ],
     [
       "Violet Tactics",
