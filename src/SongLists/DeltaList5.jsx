@@ -114,7 +114,7 @@ const DeltaList5 = [
   {
     id: 23,
     name: "Flower Foyer",
-    motifs: ["Violet Tactics", "Sunset of Seven Suns"],
+    motifs: ["Violet Tactics", "Six Flowers"],
     url: "https://www.youtube.com/watch?v=i0Hcnlm4I8M&list=PLKXdyINOQYsbqGQp08A83PtAWNBrY1FXP&index=23",
     game: "D34",
   },
