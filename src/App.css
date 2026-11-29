@@ -33,6 +33,7 @@
     justify-content:center;
 }
 .example-song{
+    color:yellow;
     display:flex;
     height:100%;
     align-items:flex-end;
