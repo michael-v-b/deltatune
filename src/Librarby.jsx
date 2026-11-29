@@ -79,8 +79,8 @@ import gerson from "./assets/clips/gerson.mp3";
 import spawn from "./assets/clips/spawn.mp3";
 import catswing from "./assets/clips/catswing.mp3";
 import flowery from "./assets/clips/flowery.mp3";
-import sunsetOfSevenSunsA from "./assets/clips/sunset-of-seven-suns/sunset-of-seven-suns-a.mp3";
-import sunsetOfSevenSunsB from "./assets/clips/sunset-of-seven-suns/sunset-of-seven-suns-b.mp3";
+import sixFlowersA from "./assets/clips/six-flowers/six-flowers-a.mp3";
+import sixFlowersB from "./assets/clips/six-flowers/six-flowers-b.mp3";
 import violetTactics from "./assets/clips/violet-tactics.mp3";
 import pink from "./assets/clips/pink.mp3";
 import LibrarbySideBar from "./LibrarbySideBar.jsx";
@@ -455,10 +455,10 @@ const Librarby = () => {
       [flowery],
     ],
     [
-      "Sunset of Seven Suns",
-      "This is the theme for the seven flowers. It plays in their location and for each of their individual themes.",
+      "Six Flowers",
+      "This is the theme for the six flowers, other than Flowery. It plays in their location and for each of their individual themes.",
       'Clip used from "Who might you be?".',
-      [sunsetOfSevenSunsA, sunsetOfSevenSunsB],
+      [sixFlowersA, sixFlowersB],
     ],
     [
       "Violet Tactics",
