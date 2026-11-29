@@ -36,7 +36,7 @@ const LibrarbySideBar = ({ profileRefs, motifEntries }) => {
                 onMouseUp={() => {
                   setOpen(false);
                   profileRefs.current[index].scrollIntoView({
-                    block: "end",
+                    block: onPhone ? "end" : "center",
                     behavior: "smooth",
                   });
                 }}
