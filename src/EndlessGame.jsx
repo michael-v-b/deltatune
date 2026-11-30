@@ -33,7 +33,6 @@ function EndlessGame() {
   const SongManagerRef = useRef(null);
   useEffect(() => {
     const handleResize = () => {
-      console.log("screen width: " + screen.width);
       if (screen.width <= 480) {
         setPhone(true);
       } else {

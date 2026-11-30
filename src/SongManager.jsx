@@ -70,7 +70,6 @@ const SongManager = forwardRef(({}, ref) => {
     var dailyrng = seedrandom(dateString);
     //break if start song is not present
     if (!songLibrarby.has(startSong)) {
-      console.log("has niether of the songs");
       return null;
     }
 
@@ -110,7 +109,6 @@ const SongManager = forwardRef(({}, ref) => {
     if (endlessMode) {
       outputSongIndex = Math.floor(Math.random() * songQueue.length);
     } else {
-      console.log("daily mode");
       outputSongIndex = Math.floor(dailyrng() * songQueue.length);
     }
     resetSongs();
@@ -187,7 +185,6 @@ const SongManager = forwardRef(({}, ref) => {
     //check if song name is a neighbor to currentSong
     for (const motif of songA.motifs) {
       for (const song of motifsLibrarby.get(motif)) {
-        console.log(song);
         if (normalize(songNameB) == normalize(song)) {
           return true;
         }

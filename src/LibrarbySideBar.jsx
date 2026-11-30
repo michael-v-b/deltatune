@@ -5,7 +5,6 @@ const LibrarbySideBar = ({ profileRefs, motifEntries }) => {
   const [isOpen, setOpen] = useState(false);
   useEffect(() => {
     const handleResize = () => {
-      console.log("screen width: " + screen.width);
       if (screen.width <= 480) {
         setPhone(true);
       } else {

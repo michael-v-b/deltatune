@@ -35,7 +35,6 @@ function DailyGame() {
 
   useEffect(() => {
     const handleResize = () => {
-      console.log("screen width: " + screen.width);
       if (screen.width <= 480) {
         setPhone(true);
       } else {
@@ -65,7 +64,6 @@ function DailyGame() {
   }, [currentSong]);
 
   const handleSubmit = () => {
-    console.log("songGuess final: " + songGuess);
     //if the guess is not a real song
     if (!SongManagerRef.current.getSong(songGuess)) {
       setNotSong(true);
@@ -78,7 +76,6 @@ function DailyGame() {
     );
     //if not neighbors with first song do not continue
     if (!nextResult) {
-      console.log("not a neighbor");
       setNotNeighbor(true);
       return false;
     }
@@ -121,10 +118,6 @@ function DailyGame() {
       ),
     );
   }
-
-  useEffect(() => {
-    console.log("songGuess: " + songGuess);
-  }, [songGuess]);
 
   function toggleMotifs() {
     setShowMotifs(!showMotifs);
