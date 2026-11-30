@@ -1,4 +1,12 @@
+import { Link } from "react-router";
+
 const SolutionSong = ({ songName, songManager }) => {
-  return <div className="solution-song">{songName}</div>;
+  var song = songManager.getSong(songName);
+  var link = song.url;
+  return (
+    <Link to={link} className="solution-song">
+      {songName}
+    </Link>
+  );
 };
 export default SolutionSong;

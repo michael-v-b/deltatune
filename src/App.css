@@ -261,6 +261,10 @@
     text-decoration:underline;
     margin-bottom:1vh;
     margin-top:1vh;
+    color:inherit;
+}
+.solution-song:hover{
+    color:yellow;
 }
 .title-bar{
     height:8vh;
