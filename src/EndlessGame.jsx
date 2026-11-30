@@ -82,6 +82,7 @@ function EndlessGame() {
     setNotNeighbor(false);
     var guessedSong = SongManagerRef.current.getSong(songGuess);
     setCurrentSong(guessedSong);
+    setSongGuess("");
 
     //check if song wins
     const finalResult = SongManagerRef.current.checkNeighbor(

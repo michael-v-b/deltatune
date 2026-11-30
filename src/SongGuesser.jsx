@@ -12,16 +12,6 @@ const SongGuesser = ({
   currentSong,
   songList,
 }) => {
-  useEffect(() => {
-    const handler = (e) => {
-      if (e.key == "Enter") {
-        onSubmit();
-      }
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, []);
-
   return (
     <>
       {" "}
@@ -35,6 +25,12 @@ const SongGuesser = ({
             onSongGuess(event.target.value);
             setNotNeighbor(false);
             setNotSong(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key == "Enter") {
+              e.preventDefault();
+              onSubmit();
+            }
           }}
         />{" "}
         <datalist id="song-suggestions" className="suggestion-list">

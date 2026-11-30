@@ -142,13 +142,21 @@ const SongManager = forwardRef(({}, ref) => {
     console.log(songLibrarbyRef.current);
   }
   function getSong(songName) {
-    return songLibrarbyRef.current.get(songName);
+    for (var song of songLibrarbyRef.current) {
+      if (normalize(songName) == normalize(song[0])) {
+        return song[1];
+      }
+    }
+    return null;
   }
 
   function getMotifList() {
     return motifsLibrarbyRef;
   }
-
+  function normalize(text) {
+    var output = text.toLowerCase().replace(/[\p{P}\s]/gu, "");
+    return output;
+  }
   function getSongs(endlessMode, distance) {
     var dateString = new Date().toLocaleDateString();
     var dailyrng = seedrandom(dateString);
@@ -174,14 +182,13 @@ const SongManager = forwardRef(({}, ref) => {
   function checkNeighbor(songNameA, songNameB) {
     const songLibrarby = songLibrarbyRef.current;
     const motifsLibrarby = motifsLibrarbyRef.current;
-    if (!songLibrarby.has(songNameA) || !songLibrarby.has(songNameB)) {
-      return false;
-    }
-    const songA = songLibrarby.get(songNameA);
+
+    const songA = getSong(songNameA);
     //check if song name is a neighbor to currentSong
     for (const motif of songA.motifs) {
       for (const song of motifsLibrarby.get(motif)) {
-        if (songNameB == song) {
+        console.log(song);
+        if (normalize(songNameB) == normalize(song)) {
           return true;
         }
       }

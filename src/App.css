@@ -292,12 +292,17 @@
     justify-self:center;
 }
 .title-option{
+    color:inherit;
+    text-decoration:none;
     display:flex;
     justify-content:center;
     align-items:center;
     padding:1vh;
     height:6vh;
     cursor:pointer;
+}
+.title-option:hover{
+    color:yellow;
 }
 .title-option-seperator{
     display:flex;

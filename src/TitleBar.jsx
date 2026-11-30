@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 const TitleBar = ({ onPhone }) => {
   const navigate = useNavigate();
   return (
@@ -8,45 +8,33 @@ const TitleBar = ({ onPhone }) => {
         <div />
         <div className="title">Deltatune</div>
         <div className="title-option-container">
-          <motion.div
-            whileHover={{ color: "yellow" }}
-            onMouseUp={() => {
-              navigate("/daily");
-            }}
-            className="title-option"
-          >
+          <Link to="/daily" className="title-option">
             Daily
-          </motion.div>
+          </Link>
           <div className="title-option-seperator">|</div>
-          <motion.div
+          <Link
+            to="/endless"
             whileHover={{ color: "yellow" }}
-            onMouseUp={() => {
-              navigate("/endless");
-            }}
             className="title-option"
           >
             Endless
-          </motion.div>
+          </Link>
           <div className="title-option-seperator">|</div>
-          <motion.div
+          <Link
+            to="/librarby"
             whileHover={{ color: "yellow" }}
-            onMouseUp={() => {
-              navigate("/librarby");
-            }}
             className="title-option"
           >
             Motif Librarby
-          </motion.div>
+          </Link>
           <div className="title-option-seperator">|</div>
-          <motion.div
+          <Link
+            to="/Help"
             whileHover={{ color: "yellow" }}
-            onMouseUp={() => {
-              navigate("/thanks");
-            }}
             className="title-option"
           >
             Thanks
-          </motion.div>
+          </Link>
         </div>
       </div>
     </>

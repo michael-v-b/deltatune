@@ -1,4 +1,5 @@
 import { Fragment, useState, useEffect, useRef } from "react";
+
 import { motion } from "framer-motion";
 import SongManager from "./SongManager.jsx";
 import GuessBox from "./GuessBox.jsx";
@@ -64,6 +65,7 @@ function DailyGame() {
   }, [currentSong]);
 
   const handleSubmit = () => {
+    console.log("songGuess final: " + songGuess);
     //if the guess is not a real song
     if (!SongManagerRef.current.getSong(songGuess)) {
       setNotSong(true);
@@ -76,6 +78,7 @@ function DailyGame() {
     );
     //if not neighbors with first song do not continue
     if (!nextResult) {
+      console.log("not a neighbor");
       setNotNeighbor(true);
       return false;
     }
@@ -83,6 +86,7 @@ function DailyGame() {
     setNotNeighbor(false);
     var guessedSong = SongManagerRef.current.getSong(songGuess);
     setCurrentSong(guessedSong);
+    setSongGuess("");
 
     //check if song wins
     const finalResult = SongManagerRef.current.checkNeighbor(
@@ -117,6 +121,10 @@ function DailyGame() {
       ),
     );
   }
+
+  useEffect(() => {
+    console.log("songGuess: " + songGuess);
+  }, [songGuess]);
 
   function toggleMotifs() {
     setShowMotifs(!showMotifs);
