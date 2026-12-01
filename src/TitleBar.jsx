@@ -29,7 +29,7 @@ const TitleBar = ({ onPhone }) => {
           </Link>
           <div className="title-option-seperator">|</div>
           <Link
-            to="/Help"
+            to="/thanks"
             whileHover={{ color: "yellow" }}
             className="title-option"
           >
