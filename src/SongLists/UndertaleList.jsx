@@ -385,13 +385,6 @@ const UndertaleList = [
     game: "U",
   },
   {
-    id: 74,
-    name: "Small Shock",
-    motifs: ["Snowdin"],
-    url: "https://www.youtube.com/watch?v=I5MW-xF1Kec&list=PLKXdyINOQYsb38jn5HGiF6w8X3rph4IIx&index=74",
-    game: "U",
-  },
-  {
     id: 76,
     name: "Bergentrückung",
     motifs: ["Asgore"],
