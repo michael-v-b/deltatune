@@ -1,7 +1,7 @@
 const ExampleArrow = ({ songName }) => {
   return (
     <>
-      <div classname="example-arrow-container">
+      <div className="example-arrow-container">
         <div className="example-arrow-song">through</div>
         <div className="example-arrow-song">
           {`'`}

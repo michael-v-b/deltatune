@@ -26,11 +26,13 @@ function DailyGame() {
   const [endScreen, setEndScreen] = useState(false);
   const [endlessMode, setEndlessMode] = useState(false);
   const [wonDaily, setWonDaily] = useState(false);
+  const [pathRestored, setPathRestored] = useState(false);
   const [onRandom, setRandom] = useState(false);
   const [hideWin, setHideWin] = useState(false);
   const [songList, setSongList] = useState([]);
   const [onPhone, setPhone] = useState(window.innerWidth <= 480);
-
+  const dailyProgressKey = `deltatune:daily:${new Date().toLocaleDateString()}`;
+  const dailyPath = `deltatune:dailypath:${new Date().toLocaleDateString()}`;
   const SongManagerRef = useRef(null);
 
   useEffect(() => {
@@ -42,14 +44,24 @@ function DailyGame() {
       }
     };
     handleResize();
+    handleStartUp();
     window.addEventListener("resize", handleResize);
     return () => window.addEventListener("resize", handleResize);
   }, []);
-  // build graph
-  useEffect(() => {
+
+  const handleStartUp = () => {
+    // build graph
     setSongList(SongManagerRef.current.initializeSongs());
     setBuilt(true);
-  }, []);
+    //set win state
+    //localStorage.clear();
+    if (localStorage.getItem(dailyProgressKey) == "won") {
+      setWonGame(true);
+      setWonDaily(true);
+      restorePath();
+    }
+  };
+
   //update songs when difficulty is changed
   useEffect(() => {
     if (graphBuilt) {
@@ -62,6 +74,28 @@ function DailyGame() {
       setGuessedSongs((prevGuessedSongs) => [...prevGuessedSongs, currentSong]);
     }
   }, [currentSong]);
+  useEffect(() => {
+    localStorage.setItem(
+      dailyPath,
+      JSON.stringify(guessedSongs.map((song) => song.name)),
+    );
+  }, [guessedSongs, pathRestored]);
+
+  const restorePath = () => {
+    const path = localStorage.getItem(dailyPath);
+    const newPath = [];
+    if (!path) {
+      return;
+    }
+    const restoredSongs = JSON.parse(path)
+      .map((name) => {
+        var tempSong = SongManagerRef.current.getSong(name);
+        setGuessedSongs((prevSongs) => [...prevSongs, tempSong]);
+      })
+      .filter(Boolean);
+    setPathRestored(true);
+    //setGuessedSongs(restoredSongs);
+  };
 
   const handleSubmit = () => {
     //if the guess is not a real song
@@ -92,6 +126,7 @@ function DailyGame() {
     );
 
     if (finalResult) {
+      localStorage.setItem(dailyProgressKey, "won");
       setWonGame(true);
       if (!endlessMode) {
         setWonDaily(true);
@@ -106,8 +141,11 @@ function DailyGame() {
     setEndScreen(false);
     setCurrentSong(songs[0]);
     setEndSong(songs[1]);
-    setGuessedSongs([]);
-    setWonGame(false);
+    console.log(dailyProgressKey);
+    if (!dailyProgressKey) {
+      //setGuessedSongs([]);
+      setWonGame(false);
+    }
     setSongGuess("");
     setShowMotifs(false);
     setSolution(
@@ -188,17 +226,19 @@ function DailyGame() {
             <SongBox song={endSong} showMotifs={showMotifs} />
           </div>
         </div>
-        <SongGuesser
-          onSubmit={handleSubmit}
-          onSongGuess={setSongGuess}
-          songGuess={songGuess}
-          notSong={notSong}
-          notNeighbor={notNeighbor}
-          setNotNeighbor={setNotNeighbor}
-          setNotSong={setNotSong}
-          currentSong={currentSong}
-          songList={songList}
-        />
+        {!wonGame && (
+          <SongGuesser
+            onSubmit={handleSubmit}
+            onSongGuess={setSongGuess}
+            songGuess={songGuess}
+            notSong={notSong}
+            notNeighbor={notNeighbor}
+            setNotNeighbor={setNotNeighbor}
+            setNotSong={setNotSong}
+            currentSong={currentSong}
+            songList={songList}
+          />
+        )}
       </div>
     </>
   );
