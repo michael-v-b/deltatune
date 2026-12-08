@@ -147,6 +147,7 @@ function EndlessGame() {
           <WinScreen
             newGame={newGame}
             wonGame={wonGame}
+            yourPath={guessedSongs}
             wonDaily={wonDaily}
             solution={solution}
             mode={"endless"}

@@ -187,6 +187,7 @@ function DailyGame() {
           <WinScreen
             newGame={newGame}
             wonGame={wonGame}
+            yourPath={guessedSongs}
             wonDaily={wonDaily}
             solution={solution}
             mode="daily"
