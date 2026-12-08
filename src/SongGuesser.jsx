@@ -15,6 +15,11 @@ const SongGuesser = ({
   return (
     <>
       {" "}
+      {(notSong || notNeighbor) && (
+        <div className="error-message">
+          * {songGuess} does not share any motifs with {currentSong.name}
+        </div>
+      )}
       <div className="song-guess-container">
         <input
           list="song-suggestions"
@@ -49,11 +54,6 @@ const SongGuesser = ({
           Submit
         </motion.div>
       </div>
-      {(notSong || notNeighbor) && (
-        <div className="error-message">
-          * {songGuess} does not share any motifs with {currentSong.name}
-        </div>
-      )}
     </>
   );
 };

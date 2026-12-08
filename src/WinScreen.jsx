@@ -24,7 +24,11 @@ const WinScreen = ({
 
   return (
     <>
-      {wonGame && <Confetti />}
+      {wonGame && (
+        <div className="confetti-container">
+          <Confetti />
+        </div>
+      )}
       {!hideWin && (
         <div className="win-text-container">
           <div className="win-top">

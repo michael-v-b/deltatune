@@ -15,6 +15,12 @@
     margin-top:2vh;
     margin-bottom:2vh;
 }
+.confetti-container{
+    position:fixed;
+    top:0;
+    width:100vw;
+    z-index:4;
+}
 .further-instruction{
     margin-top:5vh;
     text-decoration:underline;
@@ -106,7 +112,7 @@
     margin-bottom:3vh;
 }
 .song-container{
-    width:200vh;
+    width:95vw;
     display: flex;
     flex-wrap:wrap;
     text-align: center;
@@ -155,6 +161,7 @@
 .song-guess-container {
     display:flex;
     direction:row;
+    margin-bottom:10vh;
     
 }
 .submit-button{
