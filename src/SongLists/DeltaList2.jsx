@@ -287,13 +287,6 @@ const DeltaList2 = [
     game: "D2",
   },
   {
-    id: 46,
-    name: "Before The Story",
-    motifs: ["Don't Forget"],
-    url: "https://www.youtube.com/watch?v=Zm_-c8DwLes&list=PLKXdyINOQYsbMHB5JF-mqNQOb-8WD0iDq&index=45",
-    game: "D2",
-  },
-  {
     id: 47,
     name: "Attack of the Killer Beast",
     motifs: ["Queen", "Berdly"],
