@@ -122,7 +122,7 @@ const DeltaList2 = [
     id: 19,
     name: "Holiday Studio",
     motifs: ["Jingle Bells", "Sweet Cap'n Cakes"],
-    url: "https://www.youtube.com/watch?v=sY7jYYGVH9Y&list=PLKXdyINOQYsbMHB5JF-mqNQOb-8WD0iDq&index=18",
+    url: "https://www.youtube.com/watch?v=bJ5A-K2EavY&list=RDbJ5A-K2EavY&start_radio=1",
     game: "D2",
   },
   {
